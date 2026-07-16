@@ -1,0 +1,15 @@
+{
+  "_captured_at": "2026-07-16T12:41:23Z",
+  "_captured_run_id": "r_ed64e5ea37d04fd8b1fcea4c95cf00af",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Wrote work.inp_all_claims_asd (10 rows, 16 columns).",
+    "NOTE: Wrote work.out_all_claims_asd (10 rows, 5 columns).",
+    "NOTE: Macro variable TOTAL_ASD = 20",
+    "NOTE: Wrote work.asd_sleep_patients_corrected (8 rows, 1 columns).",
+    "SLEEP DISORDER ANALYSIS COMPLETE - CORRECTED VERSION!"
+  ],
+  "log_does_not_contain": ["ERROR:", "[JENNER-ERROR"],
+  "diagnostics": {"parse_warnings": [], "runtime_warnings": []}
+}

@@ -1,0 +1,106 @@
+NOTE: Jenner v1.5.30 (build v1.5.30+unknown.20260715T062217Z.x86_64-unknown-linux-gnu)
+
+NOTE: Option OBS changed to 100.
+NOTE: Option COMPRESS changed to YES.
+NOTE: DATA work.inp_all_claims_asd
+
+NOTE: Processing inline DATALINES (10 lines)
+
+NOTE: Read 10 rows from DATALINES.
+NOTE: Wrote work.inp_all_claims_asd (10 rows, 16 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA work.out_all_claims_asd
+
+NOTE: Processing inline DATALINES (10 lines)
+
+NOTE: Read 10 rows from DATALINES.
+NOTE: Wrote work.out_all_claims_asd (10 rows, 5 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA work.asd_confirmed_ids
+
+NOTE: Processing inline DATALINES (20 lines)
+
+NOTE: Read 20 rows from DATALINES.
+NOTE: Wrote work.asd_confirmed_ids (20 rows, 1 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: Option TITLE changed to Sleep Disorder Analysis - Corrected Using Institutional Pattern.
+NOTE: Option TITLE2 changed to Step 1: Processing Inpatient Claims.
+NOTE: DATA work.inp_sleep
+
+
+NOTE: Read 10 rows from work.inp_all_claims_asd.
+NOTE: Wrote work.inp_sleep (5 rows, 17 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SORT data=work.inp_sleep
+
+NOTE: Read 5 rows from work.inp_sleep.
+NOTE: Wrote work.inp_sleep_unique (5 rows, 17 columns).
+NOTE: PROC SORT statement used.
+NOTE: Option TITLE2 changed to Step 2: Processing Outpatient Claims.
+NOTE: DATA work.out_sleep
+
+
+NOTE: Read 10 rows from work.out_all_claims_asd.
+NOTE: Wrote work.out_sleep (4 rows, 6 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SORT data=work.out_sleep
+
+NOTE: Read 4 rows from work.out_sleep.
+NOTE: Wrote work.out_sleep_unique (4 rows, 6 columns).
+NOTE: PROC SORT statement used.
+NOTE: Option TITLE2 changed to Step 3: Combining Unique Sleep Disorder Patients.
+NOTE: DATA work.sleep_all_ids
+
+
+NOTE: Read 5 rows from work.inp_sleep_unique.
+NOTE: Read 9 rows from work.out_sleep_unique.
+NOTE: Wrote work.sleep_all_ids (9 rows, 1 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SORT data=work.sleep_all_ids
+
+NOTE: 1 duplicate observations were deleted.
+NOTE: Read 9 rows from work.sleep_all_ids.
+NOTE: Wrote work.asd_sleep_patients_corrected (8 rows, 1 columns).
+NOTE: PROC SORT statement used.
+NOTE: Option TITLE changed to Sleep Disorder Prevalence - CORRECTED Results.
+NOTE: PROC SQL 
+
+NOTE: Macro variable TOTAL_ASD = 20
+NOTE: PROC SQL statement used.
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+NOTE: PROC DATASETS library=WORK
+
+NOTE: Deleting INP_SLEEP (memtype=DATA).
+NOTE: Deleting INP_SLEEP_UNIQUE (memtype=DATA).
+NOTE: Deleting OUT_SLEEP (memtype=DATA).
+NOTE: Deleting OUT_SLEEP_UNIQUE (memtype=DATA).
+NOTE: Deleting SLEEP_ALL_IDS (memtype=DATA).
+NOTE: 5 dataset(s) deleted.
+NOTE: DATA _null_
+
+===================================================================
+SLEEP DISORDER ANALYSIS COMPLETE - CORRECTED VERSION!
+===================================================================
+Output file: asd_sleep_patients_corrected
+Using institutional pattern: substr(dx,1,3) in ('F51','G47','G31')
+Prevalence displayed in Results Viewer
+===================================================================
+
+NOTE: Wrote _null_ (0 rows, 0 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
