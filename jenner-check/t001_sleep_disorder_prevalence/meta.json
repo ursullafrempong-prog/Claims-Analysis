@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_sleep_disorder_prevalence",
+  "source_file": "Sleep_Corrected_Analysis (1).sas",
+  "source_blob_sha": "b48e2ae71043b1c327e44a36ca55730473b1a537",
+  "source_commit": "394f53b76aa379e59bb72332de72129a18b663a2",
+  "notes": "Institutional sleep-disorder-in-ASD-cohort prevalence analysis: substr(dx,1,3) matching against F51/G47/G31 codes over inpatient (dx1-dx15) and outpatient (dx1-dx4) claims, dedup by ENROLID, then a PROC SQL prevalence calc against a confirmed-ASD roster. LIBNAME 'out' (a Penn State Health UNC network share) replaced with WORK-based mock claims data of the same shape (10 inpatient rows, 10 outpatient rows, 20-patient ASD roster) built with DATALINES; PROC PRINTTO to a UNC log path dropped as non-portable. All matching/dedup/prevalence logic and macro variable usage left unmodified."
+}
